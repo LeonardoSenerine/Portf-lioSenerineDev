@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   // src/app/global-not-found.tsx.
   experimental: {
     globalNotFound: true,
+    // CSS no <head> do HTML: tira a folha de estilo da lista de pedidos que travam a primeira pintura.
+    inlineCss: true,
   },
 };
 

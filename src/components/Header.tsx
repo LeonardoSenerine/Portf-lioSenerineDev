@@ -57,9 +57,10 @@ export function Header({ lang, nav, whatsappHref }: Props) {
   return (
     <header className={`header${scrolled ? " header--scrolled" : ""}${open ? " header--open" : ""}`}>
       <div className="container header__inner">
-        <Link href={`/${lang}`} className="logo" aria-label="senerine.dev">
+        <Link href={`/${lang}`} className="logo">
           senerine
           <span className="logo__dot" aria-hidden="true" />
+          <span className="sr-only">.</span>
           <span className="logo__tld">dev</span>
         </Link>
 
@@ -74,8 +75,9 @@ export function Header({ lang, nav, whatsappHref }: Props) {
         <div className="header__actions">
           <ThemeToggle labelLight={nav.themeLight} labelDark={nav.themeDark} />
           {/* Troca de idioma recarrega a página: o layout raiz muda de idioma inteiro. */}
-          <a href={`/${otherLang}`} className="lang-switch" hrefLang={otherLang} aria-label={nav.switchLabel}>
+          <a href={`/${otherLang}`} className="lang-switch" hrefLang={otherLang} title={nav.switchLabel}>
             {nav.switchTo}
+            <span className="sr-only">, {nav.switchLabel}</span>
           </a>
           <a href={whatsappHref} className="btn btn--dark btn--sm header__cta" target="_blank" rel="noopener">
             {nav.cta}

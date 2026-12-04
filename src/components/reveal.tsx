@@ -41,7 +41,9 @@ export function SplitTitle({
 }) {
   const words = text.split(" ");
   return (
-    <Tag className={className} id={id} aria-label={text} data-reveal="split">
+    <Tag className={className} id={id} data-reveal="split">
+      {/* o texto inteiro para leitores de tela e agentes; as palavras animadas ficam só no visual */}
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {words.map((word, i) => (
           <Fragment key={i}>
